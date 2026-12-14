@@ -1,0 +1,25 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Undangan Pernikahan</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+<div id="sky"><i class="sun"></i><i class="cloud"></i><i class="cloud c2"></i></div><canvas id="fx"></canvas>
+<div id="open"><p>The Wedding Of</p><h1 class="names"></h1>
+ <div class="env"><div class="back"></div><div class="card"><span class="names"></span><small data-c="akad.date"></small></div><div class="front"></div><div class="flap"></div><button class="seal" tabindex="-1" aria-hidden="true"></button></div>
+ <button class="btn" id="go">Buka Undangan</button></div>
+<main>
+<section data-t="Beranda"><p>The Wedding Of</p><h2 class="names big"></h2><p data-c="akad.date"></p><div class="couple walk"></div></section>
+<section data-t="Mempelai"><h2>Kedua Mempelai</h2><div class="couple" id="act"></div><button class="btn alt" id="hand">Ulurkan tangan</button>
+ <div class="row"><div class="glass"><img data-p="groom"><h3 data-c="groom.full"></h3><p data-c="groom.parents"></p></div><div class="glass"><img data-p="bride"><h3 data-c="bride.full"></h3><p data-c="bride.parents"></p></div></div></section>
+<section data-t="Cerita"><h2>Our Love Story</h2><ol id="story"></ol></section>
+<section data-t="Acara"><h2>Wedding Details</h2><div class="row"><div class="glass"><h3>Akad Nikah</h3><p data-c="akad.date"></p><p data-c="akad.time"></p></div><div class="glass"><h3>Resepsi</h3><p data-c="resepsi.date"></p><p data-c="resepsi.time"></p></div></div>
+ <p data-c="venue"></p><a class="btn" id="maps" target="_blank" rel="noopener">Buka Google Maps</a></section>
+<section data-t="Hitung mundur"><h2>Menuju Hari Bahagia</h2><div class="rings"><i></i><i></i></div><div id="count"></div></section>
+<section data-t="Galeri"><h2>Gallery</h2><div id="gal"></div></section>
+<section data-t="RSVP"><h2>RSVP</h2><form class="glass" id="rsvp"><label>Nama<input name="n" required></label><label>Jumlah tamu<input name="j" type="number" min="1" max="10" value="1" required></label><label>Kehadiran<select name="h"><option>Hadir</option><option>Tidak hadir</option></select></label><label>Ucapan<textarea name="p" rows="3"></textarea></label><button class="btn">Kirim lewat WhatsApp</button></form></section>
+<section data-t="Penutup" class="night"><h2>Thank You For Being Part Of Our Special Day</h2><div class="couple arch"></div><h2 class="names big"></h2></section>
+</main>
+<nav hidden><button id="prev" aria-label="Sebelumnya">‹</button><span id="dots"></span><button id="next" aria-label="Berikutnya">›</button></nav>
+<button id="music" hidden aria-label="Putar atau jeda musik">♫</button>
+<dialog id="box"><img alt="Foto galeri"><div><button data-d="-1">‹</button><button data-d="0">Tutup</button><button data-d="1">›</button></div></dialog>
+<script src="config.js"></script><script src="script.js"></script></body></html>

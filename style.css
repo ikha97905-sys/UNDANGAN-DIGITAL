@@ -1,0 +1,57 @@
+:root{--ivory:#fbf6ec;--champ:#ead7b5;--blush:#eac3c0;--gold:#a9823f;--ink:#4b3438}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:18px/1.55 'Cormorant Garamond',Georgia,serif;color:var(--ink);background:var(--ivory);height:100dvh;overflow:hidden;text-align:center}
+h1,h2,.names,h3{font-family:'Great Vibes',cursive;font-weight:400;line-height:1.2}
+h2{font-size:clamp(2rem,7vw,3.2rem);color:#80602a}h3{font-size:1.8rem}.big{font-size:clamp(3rem,13vw,6rem)}
+#sky{position:fixed;inset:-20px;background:linear-gradient(#f8e3d8,var(--ivory) 45%,#dfe0c4 75%,#aab58e);transition:translate .3s}
+.sun{position:absolute;top:-15vmax;right:-10vmax;width:45vmax;height:45vmax;border-radius:50%;background:radial-gradient(#ffe2a0cc,#ffe2a000 70%)}
+.cloud{position:absolute;top:12%;width:220px;height:60px;border-radius:60px;background:#fff9;filter:blur(14px);animation:drift 50s linear infinite}.c2{top:28%;animation-delay:-27s}
+@keyframes drift{from{left:-240px}to{left:110%}}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:8}
+.btn{font:600 1rem 'Cormorant Garamond',serif;background:linear-gradient(110deg,#80602a 35%,#c4a263 50%,#80602a 65%) 0/250%;color:#fff;border:0;border-radius:40px;padding:12px 28px;cursor:pointer;text-decoration:none;display:inline-block;animation:shine 5s infinite}
+.alt{background:#80602a;animation:none}@keyframes shine{to{background-position:-250% 0}}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+#open{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vh;perspective:1100px;transition:opacity 1s,scale 1.4s}
+#open.gone{opacity:0;scale:1.6;pointer-events:none}
+.env{position:relative;width:min(84vw,380px);aspect-ratio:3/2;margin:5vh 0;transform-style:preserve-3d;animation:float 6s ease-in-out infinite}
+@keyframes float{50%{translate:0 -10px;rotate:x 7deg}}
+.env>div{position:absolute;inset:0}.back{background:var(--champ);box-shadow:0 25px 50px #6b463044}
+.front{background:linear-gradient(#fffaf0,#f3e7d0);clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);transform:translateZ(3px)}
+.flap{background:linear-gradient(#e2c78f,#fbf3e2);clip-path:polygon(0 0,100% 0,50% 58%);transform-origin:top;transform:translateZ(4px);transition:transform 1s .4s}
+.env .card{inset:8% 7%;background:#fffdf8;border:1px solid var(--gold);outline:4px double var(--champ);outline-offset:-10px;display:flex;flex-direction:column;justify-content:center;transform:translateZ(1px);transition:transform 1.2s 1.3s}
+.card .names{font-size:2rem}
+.seal{position:absolute;left:calc(50% - 32px);top:44%;width:64px;height:64px;border-radius:50%;border:5px double #e8c67e;background:radial-gradient(#b4565e,#7d2b36);color:#ffe9bd;font:1.3rem 'Great Vibes',cursive;transform:translateZ(8px);transition:.5s}
+.opening .seal{opacity:0;scale:1.8}.opening .flap{transform:translateZ(0) rotateX(180deg)}.opening .card{transform:translateZ(6px) translateY(-65%) scale(1.04)}
+main{position:fixed;inset:0;perspective:1200px}
+section{position:absolute;inset:0;overflow-y:auto;padding:28px 16px 100px;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:14px;opacity:0;visibility:hidden;transform:translateZ(-300px) rotateY(12deg);transition:.9s}
+section.on{opacity:1;visibility:visible;transform:none}section>*{flex-shrink:0;max-width:760px}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;width:100%}.row>div{flex:1 1 240px}
+.glass{background:#fffaf099;backdrop-filter:blur(9px);border:1px solid var(--gold);outline:1px solid var(--champ);outline-offset:4px;border-radius:120px 120px 12px 12px;padding:26px 16px 16px}
+.row img{width:90px;height:90px;border-radius:50%;object-fit:cover}
+.couple{width:min(82vw,330px);height:min(42vh,390px)}.couple svg,.couple img{width:100%;height:100%;object-fit:contain}
+.couple g{transition:transform 1.2s;transform-box:view-box}
+.walk .g{animation:walkL 3s both}.walk .b{animation:walkR 3s both}
+@keyframes walkL{from{transform:translateX(-45px)}}@keyframes walkR{from{transform:translateX(45px)}}
+.arm{transform-origin:133px 165px}.hand .arm{transform:rotate(-38deg)}.hand .b{transform:translateX(-14px) rotate(-3deg);transform-origin:200px 340px}
+.arch{background:radial-gradient(ellipse,#ffe7b044,#0000 68%)}
+.flower{position:fixed;bottom:-12px;font-size:0;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle,#d9ac52 18%,#0000 20%),radial-gradient(circle at 50% 15%,var(--blush) 25%,#0000 27%),radial-gradient(circle at 85% 50%,var(--blush) 25%,#0000 27%),radial-gradient(circle at 50% 85%,var(--blush) 25%,#0000 27%),radial-gradient(circle at 15% 50%,var(--blush) 25%,#0000 27%);animation:bloom 2s backwards}
+@keyframes bloom{from{scale:0;rotate:-90deg}}
+.fly{position:fixed;width:12px;height:16px;border-radius:80% 20%;background:#c9828c;animation:fly 18s linear infinite,flap .3s infinite alternate;z-index:7;pointer-events:none}
+@keyframes fly{from{left:-5%;top:70%}50%{top:25%}to{left:105%;top:55%}}@keyframes flap{to{transform:rotateY(75deg)}}
+ol{list-style:none;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));width:100%}
+li{border-radius:12px!important;padding:14px!important}li img{width:100%;height:110px;object-fit:cover}.on li{animation:rise 1s backwards;animation-delay:calc(var(--i)*.2s)}
+@keyframes rise{from{opacity:0;transform:rotateX(-45deg) translateY(30px)}}
+.rings{display:flex;perspective:500px}.rings i{width:80px;height:80px;border:8px ridge #d4af63;border-radius:50%;margin:0 -10px;animation:spin 6s linear infinite}.rings i+i{animation-direction:reverse}@keyframes spin{to{transform:rotateY(360deg)}}
+#count{display:flex;gap:8px}#count div{min-width:72px;padding:14px 4px}#count b{display:block;font-size:2.2rem;font-variant-numeric:tabular-nums}
+#gal{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:110px;gap:8px;width:100%}
+#gal img{width:100%;height:100%;object-fit:cover;border:4px solid #fff;box-shadow:0 8px 18px #0003;cursor:pointer;transition:.4s}#gal img:hover{scale:1.05}#gal img:first-child,#gal img:nth-child(6){grid-column:span 2}
+.on #gal img{animation:rise .8s backwards}
+form{display:grid;gap:10px;width:min(100%,420px);text-align:left}input,select,textarea{display:block;width:100%;font:inherit;font-size:16px;padding:8px;border:1px solid var(--gold);border-radius:8px;background:#fff}
+.night{background:linear-gradient(#171a35ee,#3b2a45ee);color:var(--ivory)}.night h2{color:#f1d99f}
+nav{position:fixed;bottom:calc(12px + env(safe-area-inset-bottom));left:50%;translate:-50%;display:flex;align-items:center;gap:6px;background:#fffc;border-radius:40px;padding:6px 10px;z-index:9}[hidden]{display:none!important}
+nav button,#music,dialog button{font:1.3rem serif;min-width:36px;height:36px;border:0;border-radius:20px;background:var(--champ);color:var(--ink);cursor:pointer;padding:0 8px}
+#dots button{min-width:0;width:11px;height:11px;padding:0;margin:0 3px}#dots button.on{background:var(--gold);scale:1.3}
+#music{position:fixed;top:14px;right:14px;z-index:9}#music.play{animation:spin 3s linear infinite}
+dialog{margin:auto;border:0;background:none;max-width:94vw;text-align:center}dialog::backdrop{background:#1a1015ee}dialog img{max-width:90vw;max-height:75vh;display:block;margin-bottom:10px;animation:bloom .4s}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#fx,.fly{display:none}}
+form.glass{border-radius:28px}
