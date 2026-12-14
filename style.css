@@ -55,3 +55,6 @@ nav button,#music,dialog button{font:1.3rem serif;min-width:36px;height:36px;bor
 dialog{margin:auto;border:0;background:none;max-width:94vw;text-align:center}dialog::backdrop{background:#1a1015ee}dialog img{max-width:90vw;max-height:75vh;display:block;margin-bottom:10px;animation:bloom .4s}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#fx,.fly{display:none}}
 form.glass{border-radius:28px}
+#dots{display:flex;align-items:center}
+#music.play{animation:turn 3s linear infinite}@keyframes turn{to{rotate:360deg}}
+nav{width:max-content}#dots button{flex:none}
